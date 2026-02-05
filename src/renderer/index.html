@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="dark">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="style.css" rel="stylesheet" />
+		<title>System Info</title>
+	</head>
+	<body>
+		<div class="container">
+			<!-- Header Section -->
+			<header>
+				<div class="header-title">
+					<h1 id="hostname"></h1>
+					<h1>System Information</h1>
+				</div>
+				<p>
+					Electron: <span id="electron-version">unavailable</span> |
+					Chrome: <span id="chrome-version">unavailable</span> | Node:
+					<span id="node-version">unavailable</span>
+				</p>
+			</header>
+
+			<div class="button-group">
+				<button id="power-btn">Power Off</button>
+				<button id="restart-btn">Restart</button>
+				<button id="logout-btn">Logout</button>
+				<!-- <button id="update-btn">Update</button> -->
+			</div>
+
+			<!-- System Info Grid -->
+			<main>
+				<div class="grid">
+					<div>
+						<h2>CPU</h2>
+						<p id="cpu-usage"></p>
+					</div>
+					<div>
+						<h2>Memory</h2>
+						<p>
+							<span id="mem-used"></span>/
+							<span id="total-mem"></span>
+						</p>
+					</div>
+					<div>
+						<h2>Platform</h2>
+						<span id="platform"></span> -
+						<span id="os-version"></span>
+					</div>
+					<div>
+						<h2>Storage ( <span id="disk-name"></span> ) </h2>
+						<p id="total-disk-size"></p>
+					</div>
+					<div>
+						<h2>Network</h2>
+						<p>Wi-Fi 6</p>
+					</div>
+				</div>
+			</main>
+		</div>
+
+		<script src="renderer.js"></script>
+	</body>
+</html>

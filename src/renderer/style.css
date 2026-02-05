@@ -1,0 +1,220 @@
+/* Base styles */
+body {
+	background-color: #1a202c; /* dark:bg-gray-900 */
+	color: #edf2f7; /* dark:text-gray-200 */
+	font-family: sans-serif; /* font-sans */
+}
+
+/* Container */
+.container {
+	margin-left: auto;
+	margin-right: auto;
+	padding: 1rem; /* p-4 */
+}
+
+/* Header */
+header {
+	margin-bottom: 1.5rem; /* mb-6 */
+}
+header .flex {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+header h1 {
+	font-size: 1.875rem; /* text-3xl */
+	font-weight: bold;
+	text-align: center;
+	margin-bottom: 0.5rem; /* mb-2 */
+}
+header button {
+	background-color: #4a5568; /* dark:bg-gray-700 */
+	color: #edf2f7; /* dark:text-gray-200 */
+	padding: 0.5rem 1rem; /* px-4 py-2 */
+	border-radius: 0.375rem; /* rounded */
+}
+header p {
+	text-align: center;
+	font-size: 0.875rem; /* text-sm */
+	color: #a0aec0; /* dark:text-gray-400 */
+}
+
+.header-title {
+	display: flex;
+	justify-content: space-between;
+}
+
+.search-form {
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+}
+.search-form .input-group {
+	display: flex;
+	gap: 0.5rem;
+	max-width: 640px;
+	width: 100%;
+}
+.search-form .input {
+	flex: 1;
+	padding: 0.5rem 0.75rem;
+	background-color: #1f2937; /* dark:bg-gray-700 */
+	color: #edf2f7;
+	border: 1px solid rgba(255,255,255,0.06);
+	border-radius: 0.375rem;
+	outline: none;
+}
+.search-form .input::placeholder {
+	color: #94a3b8;
+}
+.search-form .input:focus {
+	box-shadow: 0 0 0 3px rgba(66,153,225,0.12); /* focus ring */
+	border-color: rgba(66,153,225,0.6);
+}
+.search-form .btn {
+	background-color: #4c51bf; /* indigo-600 */
+	color: #fff;
+	border: none;
+	padding: 0.5rem 0.9rem;
+	border-radius: 0.375rem;
+	cursor: pointer;
+}
+.search-form .btn:hover {
+	background-color: #434190;
+}
+.feedback {
+	margin-top: 0.5rem;
+	text-align: center;
+	color: #a0f0c4; /* success tint */
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	font-size: 0.875rem;
+}
+.feedback.visible {
+	opacity: 1;
+}
+
+/* Grid */
+main .grid {
+	display: grid;
+	grid-template-columns: repeat(1, minmax(0, 1fr)); /* grid-cols-1 */
+	gap: 1rem; /* gap-4 */
+}
+@media (min-width: 768px) {
+	main .grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)); /* md:grid-cols-2 */
+	}
+}
+@media (min-width: 1024px) {
+	main .grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr)); /* lg:grid-cols-3 */
+	}
+}
+
+/* Info Boxes */
+main .grid > div {
+	background-color: #2d3748; /* dark:bg-gray-800 */
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06); /* shadow-md */
+	border-radius: 0.5rem; /* rounded-lg */
+	padding: 1rem; /* p-4 */
+}
+main .grid > div h2 {
+	font-size: 1.25rem; /* text-xl */
+	font-weight: 600; /* font-semibold */
+	margin-bottom: 0.5rem; /* mb-2 */
+}
+main .grid > div p {
+	color: #a0aec0; /* dark:text-gray-400 */
+}
+
+/* Button Group */
+.button-group {
+	display: flex;
+	gap: 0.5rem;
+	justify-content: center;
+	margin-bottom: 1rem;
+}
+
+.button-group button {
+	padding: 0.5rem 0.9rem;
+	border-radius: 0.375rem;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background-color 0.15s ease, transform 0.05s ease;
+	font-weight: 600;
+	min-width: 88px;
+}
+
+/* Semantic button colors using CSS variables (light theme defaults) */
+:root {
+	--btn-bg: #edf2f7; /* light gray */
+	--btn-color: #1a202c; /* dark text */
+	--btn-border: rgba(0,0,0,0.08);
+	--btn-bg-hover: #e2e8f0;
+	--power-color: #e53e3e; /* red-600 */
+	--restart-color: #dd6b20; /* orange-600 */
+	--logout-color: #4a5568; /* gray-700 */
+	--update-color: #16a34a; /* green-600 */
+}
+
+/* Dark theme overrides */
+html.dark {
+	--btn-bg: #2d3748; /* dark:bg-gray-800 */
+	--btn-color: #edf2f7;
+	--btn-border: rgba(255,255,255,0.06);
+	--btn-bg-hover: #1f2937;
+	--power-color: #fc8181; /* red-400 */
+	--restart-color: #f6ad55; /* orange-300 */
+	--logout-color: #4a5568; /* gray-700 */
+	--update-color: #9ae6b4; /* green-200 */
+}
+
+/* Apply base variables */
+.button-group button {
+	background-color: var(--btn-bg);
+	color: var(--btn-color);
+	border: 1px solid var(--btn-border);
+}
+.button-group button:hover {
+	background-color: var(--btn-bg-hover);
+	transform: translateY(-1px);
+}
+.button-group button:active {
+	transform: translateY(0);
+}
+.button-group button:focus {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(66,153,225,0.12);
+}
+
+/* Semantic button overrides (ensure good contrast) */
+#power-btn {
+	background-color: var(--power-color);
+	color: #fff;
+	border-color: transparent;
+}
+#restart-btn {
+	background-color: var(--restart-color);
+	color: #fff;
+	border-color: transparent;
+}
+#logout-btn {
+	background-color: var(--logout-color);
+	color: #fff;
+	border-color: transparent;
+}
+#update-btn {
+	background-color: var(--update-color);
+	color: #fff;
+	border-color: transparent;
+}
+
+/* Ensure semantic buttons still follow dark/light variable adjustments */
+html.dark #power-btn { background-color: var(--power-color); }
+html.dark #restart-btn { background-color: var(--restart-color); }
+html.dark #logout-btn { background-color: var(--logout-color); }
+html.dark #update-btn { background-color: var(--update-color); }
